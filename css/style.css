@@ -2680,21 +2680,21 @@ body {
 
 
 /* =========================================================================
-   ASSET PRELOADER OVERLAY
+   21st.dev LIQUID WAVE SPINNER (spinner-10) & ASSET PRELOADER
    ========================================================================= */
 .preloader-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at 50% 30%, rgba(115, 14, 18, 0.35), #070709 70%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: radial-gradient(circle at 50% 42%, rgba(125, 14, 18, 0.34), #070709 68%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   opacity: 1;
-  transition: opacity 0.42s ease, visibility 0.42s ease;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
 .preloader-overlay.is-done {
@@ -2705,75 +2705,199 @@ body {
 
 .preloader-box {
   width: 100%;
-  max-width: 390px;
-  padding: 28px 22px 24px;
+  max-width: 340px;
+  padding: 24px 16px;
   text-align: center;
-  border-color: rgba(226, 26, 26, 0.3);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(226, 26, 26, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .preloader-brand {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.7rem;
-  letter-spacing: 0.5px;
+  font-size: 1.55rem;
+  letter-spacing: 0.6px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-bottom: 8px;
-}
-
-.preloader-subtitle {
-  font-size: 0.85rem;
-  color: var(--text-muted);
   margin-bottom: 26px;
 }
 
-.preloader-track-wrap {
+/* LiquidWaveSpinner Core */
+.lw-spinner {
+  --lw-size: 146px;
+  --lw-fill: 0;
   position: relative;
-  height: 10px;
+  width: var(--lw-size);
+  height: var(--lw-size);
   display: flex;
   align-items: center;
-  margin: 0 18px 16px;
+  justify-content: center;
+  margin: 0 auto 22px;
 }
 
-.preloader-fill {
-  position: relative;
-  height: 4px;
-  width: 0%;
-  background: linear-gradient(90deg, #7f0d0d, var(--rzd-red), #ff5a36);
-  border-radius: 4px;
-  box-shadow: 0 0 12px var(--rzd-glow);
-  transition: width 0.2s ease-out;
+.lw-spinner.lw-sm {
+  --lw-size: 86px;
+  margin: 0 auto 16px;
 }
 
-.preloader-train {
+.lw-orbit-ring {
   position: absolute;
-  left: 0%;
-  bottom: 5px;
-  transform: translateX(-50%);
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-top-color: var(--rzd-red);
+  border-right-color: rgba(255, 96, 48, 0.65);
+  box-shadow: 0 0 24px rgba(226, 26, 26, 0.28);
+  animation: spin 2.2s linear infinite;
+  pointer-events: none;
+}
+
+.lw-sphere {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 25%, #191922 0%, #09090d 75%);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 0 26px rgba(0, 0, 0, 0.9),
+    0 0 36px rgba(226, 26, 26, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0);
+}
+
+.lw-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--lw-fill) * 1%);
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: height;
+}
+
+.lw-indeterminate .lw-liquid {
+  animation: lwPulseFill 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes lwPulseFill {
+  0% { height: 42%; }
+  100% { height: 76%; }
+}
+
+.lw-wave {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 2px);
+  width: 200%;
+  height: 22px;
+  pointer-events: none;
+}
+
+.lw-sm .lw-wave {
+  height: 14px;
+}
+
+.lw-wave-back {
+  fill: rgba(255, 76, 41, 0.48);
+  animation: lwWaveBack 3.2s linear infinite;
+}
+
+.lw-wave-front {
+  fill: #E21A1A;
+  filter: drop-shadow(0 -2px 8px rgba(255, 70, 40, 0.65));
+  animation: lwWaveFront 2.1s linear infinite;
+}
+
+@keyframes lwWaveFront {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes lwWaveBack {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.lw-liquid-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #E21A1A 0%, #B41012 45%, #5C060B 100%);
+  overflow: hidden;
+}
+
+.lw-bubble {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  animation: lwBubbleRise 2.6s ease-in infinite;
+}
+
+.lw-bubble.b1 { width: 6px; height: 6px; left: 26%; animation-delay: 0s; }
+.lw-bubble.b2 { width: 4px; height: 4px; left: 56%; animation-delay: 0.9s; animation-duration: 2.1s; }
+.lw-bubble.b3 { width: 5px; height: 5px; left: 74%; animation-delay: 1.5s; animation-duration: 2.9s; }
+
+@keyframes lwBubbleRise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  25% { opacity: 0.7; }
+  100% { transform: translateY(-110px) scale(1.2); opacity: 0; }
+}
+
+.lw-glass-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 32%, transparent 60%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.28);
   pointer-events: none;
   z-index: 2;
-  transition: left 0.2s ease-out;
 }
 
-.preloader-stats {
+.lw-percent {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.55rem;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+/* Morphing Loading Text */
+.lw-morph-wrap {
+  min-height: 26px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  font-size: 0.8rem;
+  justify-content: center;
+  margin-bottom: 6px;
 }
 
-.preloader-percent {
+.lw-morph-text {
   font-family: var(--font-display);
-  font-weight: 800;
-  color: var(--rzd-red);
   font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.2px;
+  transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+}
+
+.lw-morph-text.is-morphing {
+  opacity: 0;
+  transform: translateY(-4px);
+  filter: blur(4px);
 }
 
 .preloader-count {
   color: var(--text-muted);
+  font-size: 0.8rem;
   font-weight: 500;
 }
 

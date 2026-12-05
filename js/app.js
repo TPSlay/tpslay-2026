@@ -135,10 +135,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnCloseModal = document.getElementById("btn-close-modal");
   const loadingOverlay = document.getElementById("loading-overlay");
 
-  // Прелоадер ассетов
+  // Прелоадер ассетов (LiquidWaveSpinner)
   const assetPreloader = document.getElementById("asset-preloader");
-  const preloaderFill = document.getElementById("preloader-fill");
-  const preloaderTrain = document.getElementById("preloader-train");
+  const lwSpinner = document.getElementById("lw-spinner");
+  const preloaderMorphText = document.getElementById("preloader-morph-text");
   const preloaderPercent = document.getElementById("preloader-percent");
   const preloaderCount = document.getElementById("preloader-count");
   const btnSkipPreload = document.getElementById("btn-skip-preload");
@@ -193,13 +193,33 @@ document.addEventListener("DOMContentLoaded", () => {
     let finished = false;
     let skipTimer = null;
     let safetyTimer = null;
+    let lastStageLabel = "";
+
+    function setMorphLabel(nextText) {
+      if (!preloaderMorphText || nextText === lastStageLabel) return;
+      lastStageLabel = nextText;
+      preloaderMorphText.classList.add("is-morphing");
+      setTimeout(() => {
+        preloaderMorphText.textContent = nextText;
+        preloaderMorphText.classList.remove("is-morphing");
+      }, 160);
+    }
 
     function updateBar() {
       const pct = Math.min(100, Math.round((settled / total) * 100));
-      if (preloaderFill) preloaderFill.style.width = `${pct}%`;
-      if (preloaderTrain) preloaderTrain.style.left = `${pct}%`;
+      if (lwSpinner) lwSpinner.style.setProperty("--lw-fill", String(pct));
       if (preloaderPercent) preloaderPercent.textContent = `${pct}%`;
       if (preloaderCount) preloaderCount.textContent = `${settled} / ${total}`;
+
+      if (pct >= 100) {
+        setMorphLabel("Всё готово!");
+      } else if (pct >= 70) {
+        setMorphLabel("Прогружаем галерею...");
+      } else if (pct >= 30) {
+        setMorphLabel("Загружаем фотографии...");
+      } else {
+        setMorphLabel("Подготовка сцены...");
+      }
     }
 
     function finishAssetPreload() {
@@ -211,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
       updateBar();
       setTimeout(() => {
         assetPreloader.classList.add("is-done");
-      }, 220);
+      }, 320);
     }
 
     if (btnSkipPreload) {

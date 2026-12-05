@@ -22,26 +22,39 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
-  <!-- Экран предзагрузки всех фотографий и ассетов -->
+  <!-- Экран предзагрузки всех фотографий и ассетов (21st.dev LiquidWaveSpinner) -->
   <div id="asset-preloader" class="preloader-overlay" role="status" aria-live="polite">
-    <div class="preloader-box glass-panel">
+    <div class="preloader-box">
       <div class="preloader-brand">
         <span class="logo-accent">TPS</span>LAY <span class="year-badge">2026</span>
       </div>
-      <p class="preloader-subtitle">Загружаем фотографии номинантов...</p>
 
-      <div class="preloader-track-wrap">
-        <div class="rail-ties"></div>
-        <div id="preloader-fill" class="preloader-fill"></div>
-        <div id="preloader-train" class="preloader-train">
-          <img src="assets/train-icon.svg" alt="" class="train-svg">
+      <!-- LiquidWaveSpinner (spinner-10) -->
+      <div id="lw-spinner" class="lw-spinner lw-md" style="--lw-fill: 0;">
+        <div class="lw-orbit-ring" aria-hidden="true"></div>
+        <div class="lw-sphere">
+          <div id="lw-liquid" class="lw-liquid">
+            <svg class="lw-wave lw-wave-back" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,14 C30,2 60,26 90,14 C120,2 150,26 180,14 C210,2 225,20 240,14 L240,28 L0,28 Z"/>
+            </svg>
+            <svg class="lw-wave lw-wave-front" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,14 C30,26 60,2 90,14 C120,26 150,2 180,14 C210,26 225,8 240,14 L240,28 L0,28 Z"/>
+            </svg>
+            <div class="lw-liquid-body">
+              <span class="lw-bubble b1"></span>
+              <span class="lw-bubble b2"></span>
+              <span class="lw-bubble b3"></span>
+            </div>
+          </div>
+          <div class="lw-glass-gloss" aria-hidden="true"></div>
+          <span id="preloader-percent" class="lw-percent">0%</span>
         </div>
       </div>
 
-      <div class="preloader-stats">
-        <span id="preloader-percent" class="preloader-percent">0%</span>
-        <span id="preloader-count" class="preloader-count">0 / 0</span>
+      <div class="lw-morph-wrap">
+        <p id="preloader-morph-text" class="lw-morph-text">Подготовка сцены...</p>
       </div>
+      <p id="preloader-count" class="preloader-count">0 / 0</p>
 
       <button id="btn-skip-preload" class="preloader-skip hidden" type="button">
         Войти без ожидания →
@@ -384,11 +397,23 @@
   <!-- Оверлей загрузки при отправке в Google Таблицу -->
   <div id="loading-overlay" class="modal-overlay hidden">
     <div class="loading-box glass-panel">
-      <div class="train-spinner">
-        <img src="assets/train-icon.svg" alt="Loading" class="spinning-train">
+      <div class="lw-spinner lw-sm lw-indeterminate" style="--lw-fill: 65;">
+        <div class="lw-orbit-ring" aria-hidden="true"></div>
+        <div class="lw-sphere">
+          <div class="lw-liquid">
+            <svg class="lw-wave lw-wave-back" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,14 C30,2 60,26 90,14 C120,2 150,26 180,14 C210,2 225,20 240,14 L240,28 L0,28 Z"/>
+            </svg>
+            <svg class="lw-wave lw-wave-front" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,14 C30,26 60,2 90,14 C120,26 150,2 180,14 C210,26 225,8 240,14 L240,28 L0,28 Z"/>
+            </svg>
+            <div class="lw-liquid-body"></div>
+          </div>
+          <div class="lw-glass-gloss" aria-hidden="true"></div>
+        </div>
       </div>
-      <h3 class="loading-title">Поезд отправляется...</h3>
-      <p class="loading-desc">Записываем ваш голос в реестр Google Таблицы ТПС-108</p>
+      <h3 class="loading-title">Отправляем голос...</h3>
+      <p class="loading-desc">Записываем ваш выбор в реестр ТПС-108</p>
     </div>
   </div>
 
