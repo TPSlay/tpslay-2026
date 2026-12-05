@@ -2680,15 +2680,15 @@ body {
 
 
 /* =========================================================================
-   21st.dev LIQUID WAVE SPINNER (spinner-10) & ASSET PRELOADER
+   21st.dev KOKONUT UI LOADER & ASSET PRELOADER
    ========================================================================= */
 .preloader-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at 50% 42%, rgba(125, 14, 18, 0.34), #070709 68%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: radial-gradient(circle at 50% 42%, rgba(125, 14, 18, 0.24), #070709 70%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2703,206 +2703,175 @@ body {
   pointer-events: none;
 }
 
-.preloader-box {
+.k-loader-box {
   width: 100%;
-  max-width: 340px;
+  max-width: 360px;
   padding: 24px 16px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 20px;
 }
 
-.preloader-brand {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.55rem;
-  letter-spacing: 0.6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 26px;
-}
-
-/* LiquidWaveSpinner Core */
-.lw-spinner {
-  --lw-size: 146px;
-  --lw-fill: 0;
+/* Spinning Dual-Ring Loader */
+.k-loader-ring-wrap {
   position: relative;
-  width: var(--lw-size);
-  height: var(--lw-size);
+  width: 88px;
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 22px;
 }
 
-.lw-spinner.lw-sm {
-  --lw-size: 86px;
+.k-loader-ring-wrap.k-loader-sm {
+  width: 64px;
+  height: 64px;
   margin: 0 auto 16px;
 }
 
-.lw-orbit-ring {
+.k-loader-glow {
   position: absolute;
-  inset: -6px;
+  inset: -10px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
-  border-top-color: var(--rzd-red);
-  border-right-color: rgba(255, 96, 48, 0.65);
-  box-shadow: 0 0 24px rgba(226, 26, 26, 0.28);
-  animation: spin 2.2s linear infinite;
+  background: radial-gradient(circle, rgba(226, 26, 26, 0.28), transparent 68%);
+  filter: blur(10px);
+  animation: kPulseGlow 2.2s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-.lw-sphere {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  background: radial-gradient(circle at 30% 25%, #191922 0%, #09090d 75%);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 0 26px rgba(0, 0, 0, 0.9),
-    0 0 36px rgba(226, 26, 26, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateZ(0);
+@keyframes kPulseGlow {
+  0% { opacity: 0.55; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.08); }
 }
 
-.lw-liquid {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: calc(var(--lw-fill) * 1%);
-  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: height;
-}
-
-.lw-indeterminate .lw-liquid {
-  animation: lwPulseFill 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes lwPulseFill {
-  0% { height: 42%; }
-  100% { height: 76%; }
-}
-
-.lw-wave {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% - 2px);
-  width: 200%;
-  height: 22px;
-  pointer-events: none;
-}
-
-.lw-sm .lw-wave {
-  height: 14px;
-}
-
-.lw-wave-back {
-  fill: rgba(255, 76, 41, 0.48);
-  animation: lwWaveBack 3.2s linear infinite;
-}
-
-.lw-wave-front {
-  fill: #E21A1A;
-  filter: drop-shadow(0 -2px 8px rgba(255, 70, 40, 0.65));
-  animation: lwWaveFront 2.1s linear infinite;
-}
-
-@keyframes lwWaveFront {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes lwWaveBack {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-.lw-liquid-body {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #E21A1A 0%, #B41012 45%, #5C060B 100%);
-  overflow: hidden;
-}
-
-.lw-bubble {
-  position: absolute;
-  bottom: -10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-  animation: lwBubbleRise 2.6s ease-in infinite;
-}
-
-.lw-bubble.b1 { width: 6px; height: 6px; left: 26%; animation-delay: 0s; }
-.lw-bubble.b2 { width: 4px; height: 4px; left: 56%; animation-delay: 0.9s; animation-duration: 2.1s; }
-.lw-bubble.b3 { width: 5px; height: 5px; left: 74%; animation-delay: 1.5s; animation-duration: 2.9s; }
-
-@keyframes lwBubbleRise {
-  0% { transform: translateY(0) scale(0.8); opacity: 0; }
-  25% { opacity: 0.7; }
-  100% { transform: translateY(-110px) scale(1.2); opacity: 0; }
-}
-
-.lw-glass-gloss {
+.k-loader-track {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 32%, transparent 60%);
-  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.28);
-  pointer-events: none;
-  z-index: 2;
+  border: 2px solid rgba(255, 255, 255, 0.08);
 }
 
-.lw-percent {
+.k-loader-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 210deg,
+    rgba(226, 26, 26, 0.45) 280deg,
+    #E21A1A 335deg,
+    #FFFFFF 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 1.05s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.k-loader-inner-arc {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    transparent 235deg,
+    rgba(255, 255, 255, 0.45) 330deg,
+    rgba(226, 26, 26, 0.8) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinReverse 1.7s linear infinite;
+}
+
+.k-loader-core {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.55rem;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
   color: #FFFFFF;
-  letter-spacing: -0.5px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
-/* Morphing Loading Text */
-.lw-morph-wrap {
-  min-height: 26px;
+/* Texts */
+.k-loader-texts {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 6px;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.lw-morph-text {
+.k-loader-title {
   font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 800;
   color: #FFFFFF;
-  letter-spacing: 0.2px;
-  transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+  letter-spacing: -0.2px;
+  transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
 }
 
-.lw-morph-text.is-morphing {
+.k-loader-title.is-morphing {
   opacity: 0;
   transform: translateY(-4px);
   filter: blur(4px);
 }
 
-.preloader-count {
+.k-loader-subtitle {
+  font-size: 0.84rem;
   color: var(--text-muted);
-  font-size: 0.8rem;
-  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Thin Progress Line */
+.k-loader-progress-wrap {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.k-loader-bar-bg {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.k-loader-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b0c0c, var(--rzd-red), #ff6b4a);
+  box-shadow: 0 0 10px var(--rzd-glow);
+  transition: width 0.22s ease-out;
+}
+
+.k-loader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.k-loader-percent {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.k-loader-count {
+  color: var(--text-dim);
 }
 
 .preloader-skip {
-  margin-top: 18px;
+  margin-top: 4px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #D1D5DB;

@@ -135,9 +135,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnCloseModal = document.getElementById("btn-close-modal");
   const loadingOverlay = document.getElementById("loading-overlay");
 
-  // Прелоадер ассетов (LiquidWaveSpinner)
+  // Прелоадер ассетов (21st.dev Kokonut UI Loader)
   const assetPreloader = document.getElementById("asset-preloader");
-  const lwSpinner = document.getElementById("lw-spinner");
+  const kLoaderBar = document.getElementById("k-loader-bar");
   const preloaderMorphText = document.getElementById("preloader-morph-text");
   const preloaderPercent = document.getElementById("preloader-percent");
   const preloaderCount = document.getElementById("preloader-count");
@@ -202,12 +202,12 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         preloaderMorphText.textContent = nextText;
         preloaderMorphText.classList.remove("is-morphing");
-      }, 160);
+      }, 150);
     }
 
     function updateBar() {
       const pct = Math.min(100, Math.round((settled / total) * 100));
-      if (lwSpinner) lwSpinner.style.setProperty("--lw-fill", String(pct));
+      if (kLoaderBar) kLoaderBar.style.width = `${pct}%`;
       if (preloaderPercent) preloaderPercent.textContent = `${pct}%`;
       if (preloaderCount) preloaderCount.textContent = `${settled} / ${total}`;
 
@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (pct >= 30) {
         setMorphLabel("Загружаем фотографии...");
       } else {
-        setMorphLabel("Подготовка сцены...");
+        setMorphLabel("Подготовка TPSLAY 2026...");
       }
     }
 
