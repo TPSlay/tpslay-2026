@@ -17,7 +17,7 @@ const CONFIG = {
    * Пример:
    * GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx.../exec"
    */
-  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwrOVe_iJUiJS4l5HLNJ6poqtfBlHHd93wcT3waJuVynowCHE65ZeIzn-wW-PkqtIhb/exec",
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby48pQB0QqTpBkj50_5ag2_lriIaVCCvOYDLEhahLnJb4u6YNaVIA8FdwH_yEl68lgB/exec",
 
   // Ключи для localStorage
   STORAGE_KEY_VOTED: "tpslay2026_voted_data",
