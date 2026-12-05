@@ -163,10 +163,10 @@ const NOMINATIONS = [
       {
         "id": "nom_4_4",
         "name": "Кирилл Дергач",
-        "tagline": "Умеет так кивать на лекции, что препод читает только для него",
+        "tagline": "да чо вы я не подлиза",
         "photo": "assets/nominees/Dergach.png",
-        "video": null,
-        "videoTitle": null
+        "video": "assets/video/der_podliza.mp4",
+        "videoTitle": "да неее"
       }
     ]
   },
@@ -311,10 +311,10 @@ const NOMINATIONS = [
       {
         "id": "nom_8_2",
         "name": "Кирилл Дергач",
-        "tagline": "Обувь всегда чище, чем совесть перед сессией",
+        "tagline": "да сука я самый стильный",
         "photo": "assets/nominees/Dergach.png",
-        "video": null,
-        "videoTitle": null
+        "video": "assets/video/der_stilyaga.mp4",
+        "videoTitle": "посмотрите на меня"
       },
       {
         "id": "nom_8_3",
@@ -442,10 +442,10 @@ const NOMINATIONS = [
       {
         "id": "nom_11_3",
         "name": "Кирилл Дергач",
-        "tagline": "Главный вокалист на всех спонтанных гитарных сходках",
+        "tagline": "я вокалист епта",
         "photo": "assets/nominees/Dergach.png",
-        "video": null,
-        "videoTitle": null
+        "video": "assets/video/der_golos.mp4",
+        "videoTitle": "оцените"
       },
       {
         "id": "nom_11_4",
@@ -475,10 +475,10 @@ const NOMINATIONS = [
       {
         "id": "nom_12_2",
         "name": "Кирилл Дергач",
-        "tagline": "Хранительница идеальных конспектов, на которые молится вся группа",
+        "tagline": "я гений вы нет лол",
         "photo": "assets/nominees/Dergach.png",
-        "video": null,
-        "videoTitle": null
+        "video": "assets/video/der_geniy.mp4",
+        "videoTitle": "да я ебу нахуй"
       },
       {
         "id": "nom_12_3",
@@ -565,10 +565,10 @@ const NOMINATIONS = [
       {
         "id": "nom_14_3",
         "name": "Кирилл Дергач",
-        "tagline": "Любой скучный день превращает в праздничный ивент",
+        "tagline": "дааа хахахахаа чо вы",
         "photo": "assets/nominees/Dergach.png",
-        "video": null,
-        "videoTitle": null
+        "video": "assets/video/der_harizma.mp4",
+        "videoTitle": "жопа член пиися"
       },
       {
         "id": "nom_14_4",
@@ -623,18 +623,18 @@ const NOMINATIONS = [
     "gallery": [
       {
         "src": "assets/gallery/der1.jpg",
-        "title": "ПУСТО",
+        "title": "вайбек даа",
         "author": "Кирилл Дергач",
-        "subtitle": "ПУСТО",
+        "subtitle": "красотища вайб",
         "meta": [
           { "label": "Автор", "value": "Кирилл Дергач" }
         ]
       },
       {
         "src": "assets/gallery/skr1.jpg",
-        "title": "ПУСТО",
+        "title": "дергач)",
         "author": "Кирилл Скрыпников",
-        "subtitle": "ПУСТО",
+        "subtitle": "скрытая фото",
         "meta": [
           { "label": "Автор", "value": "Кирилл Скрыпников" }
         ]
@@ -650,45 +650,45 @@ const NOMINATIONS = [
       },
       {
         "src": "assets/gallery/his1.jpg",
-        "title": "ПУСТО",
+        "title": "фоткаемся тиктоки",
         "author": "Марсель Хисамов",
-        "subtitle": "ПУСТО",
+        "subtitle": "стоим",
         "meta": [
           { "label": "Автор", "value": "Марсель Хисамов" }
         ]
       },
       {
         "src": "assets/gallery/skr2.jpeg",
-        "title": "ПУСТО",
+        "title": "це я",
         "author": "Кирилл Скрыпников",
-        "subtitle": "ПУСТО",
+        "subtitle": "в каске",
         "meta": [
           { "label": "Автор", "value": "Кирилл Скрыпников" }
         ]
       },
       {
         "src": "assets/gallery/vor.jpg",
-        "title": "ПУСТО",
+        "title": "чижоворопаев",
         "author": "Дмитрий Воропаев",
-        "subtitle": "ПУСТО",
+        "subtitle": "пародия чижов",
         "meta": [
           { "label": "Автор", "value": "Дмитрий Воропаев" }
         ]
       },
       {
-        "src": "assets/gallery/photo_7.jpg",
-        "title": "ПУСТО",
+        "src": "assets/gallery/der2.jpg",
+        "title": "мммм жопа",
         "author": "Кирилл Дергач",
-        "subtitle": "ПУСТО",
+        "subtitle": "классная жопа",
         "meta": [
           { "label": "Автор", "value": "Кирилл Дергач" }
         ]
       },
       {
-        "src": "assets/gallery/photo_8.jpg",
-        "title": "ПУСТО",
+        "src": "assets/gallery/his2.jpg",
+        "title": "с кентом",
         "author": "Марсель Хисамов",
-        "subtitle": "ПУСТО",
+        "subtitle": "даа",
         "meta": [
           { "label": "Автор", "value": "Марсель Хисамов" }
         ]
