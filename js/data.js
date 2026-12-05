@@ -97,9 +97,9 @@ const NOMINATIONS = [
     "nominees": [
       {
         "id": "nom_3_1",
-        "name": "Артём Ковалёв",
+        "name": "Максим Владимиров",
         "tagline": "«Брат, я уже выхожу, через пять минут буду» (ещё спит)",
-        "photo": "assets/nominees/nom3_1.jpg",
+        "photo": "assets/nominees/Vladimirov.png",
         "video": null,
         "videoTitle": null
       },
@@ -236,11 +236,11 @@ const NOMINATIONS = [
       },
       {
         "id": "nom_6_3",
-        "name": "Дмитрий Воропаев",
+        "name": "Марсель Хисамов",
         "tagline": "это неправда я не мразь голосуйте в соколова",
-        "photo": "assets/nominees/Voropaev.png",
-        "video": "assets/video/voropaev_mraz.mov",
-        "videoTitle": "это неправда я не мразь голосуйте в соколова"
+        "photo": "assets/nominees/Hisamov.png",
+        "video": null,
+        "videoTitle": null
       },
       {
         "id": "nom_6_4",
@@ -302,9 +302,9 @@ const NOMINATIONS = [
     "nominees": [
       {
         "id": "nom_8_1",
-        "name": "Дарья Андреева",
+        "name": "Артур Абызов",
         "tagline": "Коридоры универа — её личный подиум Paris Fashion Week",
-        "photo": "assets/nominees/nom6_1.jpg",
+        "photo": "assets/nominees/Abyzov.png",
         "video": null,
         "videoTitle": null
       },
@@ -466,17 +466,17 @@ const NOMINATIONS = [
     "nominees": [
       {
         "id": "nom_12_1",
-        "name": "Дмитрий Кузнецов",
+        "name": "Данил Соколов",
         "tagline": "Пишет расчёты тяги тепловоза в уме быстрее калькулятора",
-        "photo": "assets/nominees/nom9_1.jpg",
+        "photo": "assets/nominees/Sokolov.png",
         "video": null,
         "videoTitle": null
       },
       {
         "id": "nom_12_2",
-        "name": "Виктория Макарова",
+        "name": "Кирилл Дергач",
         "tagline": "Хранительница идеальных конспектов, на которые молится вся группа",
-        "photo": "assets/nominees/nom9_2.jpg",
+        "photo": "assets/nominees/Dergach.png",
         "video": null,
         "videoTitle": null
       },
@@ -556,9 +556,9 @@ const NOMINATIONS = [
       },
       {
         "id": "nom_14_2",
-        "name": "Виктор Бакалев",
+        "name": "Максим Николаев",
         "tagline": "Его смех эхом разносится по всему третьему этажу",
-        "photo": "assets/nominees/Bakalev.png",
+        "photo": "assets/nominees/Nikolaev.png",
         "video": null,
         "videoTitle": null
       },
@@ -658,83 +658,39 @@ const NOMINATIONS = [
         ]
       },
       {
-        "src": "assets/gallery/photo_5.jpg",
-        "title": "Настроение перед зачётом",
-        "author": "Кирилл Дергач",
-        "subtitle": "Портрет",
+        "src": "assets/gallery/skr2.jpeg",
+        "title": "ПУСТО",
+        "author": "Кирилл Скрыпников",
+        "subtitle": "ПУСТО",
         "meta": [
-          { "label": "Автор", "value": "Кирилл Дергач" },
-          { "label": "Год", "value": "2026" }
+          { "label": "Автор", "value": "Кирилл Скрыпников" }
         ]
       },
       {
-        "src": "assets/gallery/photo_6.jpg",
-        "title": "Пойман с поличным",
+        "src": "assets/gallery/vor.jpg",
+        "title": "ПУСТО",
         "author": "Дмитрий Воропаев",
-        "subtitle": "Скрытая камера",
+        "subtitle": "ПУСТО",
         "meta": [
-          { "label": "Автор", "value": "Дмитрий Воропаев" },
-          { "label": "Год", "value": "2026" }
+          { "label": "Автор", "value": "Дмитрий Воропаев" }
         ]
       },
       {
         "src": "assets/gallery/photo_7.jpg",
-        "title": "Общий движ после пар",
-        "author": "Алексей Соколов",
-        "subtitle": "Вечер",
+        "title": "ПУСТО",
+        "author": "Кирилл Дергач",
+        "subtitle": "ПУСТО",
         "meta": [
-          { "label": "Автор", "value": "Алексей Соколов" },
-          { "label": "Год", "value": "2026" }
+          { "label": "Автор", "value": "Кирилл Дергач" }
         ]
       },
       {
         "src": "assets/gallery/photo_8.jpg",
-        "title": "Эстетика коридора",
-        "author": "Полина Соловьёва",
-        "subtitle": "Стиль",
+        "title": "ПУСТО",
+        "author": "Марсель Хисамов",
+        "subtitle": "ПУСТО",
         "meta": [
-          { "label": "Автор", "value": "Полина Соловьёва" },
-          { "label": "Год", "value": "2026" }
-        ]
-      },
-      {
-        "src": "assets/gallery/photo_9.jpg",
-        "title": "Ночная подготовка к курсачу",
-        "author": "Кирилл Дергач",
-        "subtitle": "Дедлайн",
-        "meta": [
-          { "label": "Автор", "value": "Кирилл Дергач" },
-          { "label": "Год", "value": "2026" }
-        ]
-      },
-      {
-        "src": "assets/gallery/photo_10.jpg",
-        "title": "Рандомный кадр года",
-        "author": "Дмитрий Воропаев",
-        "subtitle": "Без фильтров",
-        "meta": [
-          { "label": "Автор", "value": "Дмитрий Воропаев" },
-          { "label": "Год", "value": "2026" }
-        ]
-      },
-      {
-        "src": "assets/gallery/photo_11.jpg",
-        "title": "Легендарная улыбка",
-        "author": "Алексей Соколов",
-        "subtitle": "Архив",
-        "meta": [
-          { "label": "Автор", "value": "Алексей Соколов" },
-          { "label": "Год", "value": "2026" }
-        ]
-      },
-      {
-        "src": "assets/gallery/photo_12.jpg",
-        "title": "Финал третьего курса",
-        "author": "Полина Соловьёва",
-        "subtitle": "ТПС-108",
-        "meta": [
-          { "label": "Автор", "value": "Полина Соловьёва" },
-          { "label": "Год", "value": "2026" }
+          { "label": "Автор", "value": "Марсель Хисамов" }
         ]
       }
     ]

@@ -135,6 +135,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnCloseModal = document.getElementById("btn-close-modal");
   const loadingOverlay = document.getElementById("loading-overlay");
 
+  // Прелоадер ассетов
+  const assetPreloader = document.getElementById("asset-preloader");
+  const preloaderFill = document.getElementById("preloader-fill");
+  const preloaderTrain = document.getElementById("preloader-train");
+  const preloaderPercent = document.getElementById("preloader-percent");
+  const preloaderCount = document.getElementById("preloader-count");
+  const btnSkipPreload = document.getElementById("btn-skip-preload");
+  const preloadedImagesCache = [];
+
   let ambienceTimer = null;
 
   function isTestPin(code) {
@@ -142,8 +151,112 @@ document.addEventListener("DOMContentLoaded", () => {
     return s === "148877" || Boolean(CONFIG.TEST_PINS && CONFIG.TEST_PINS.includes(s));
   }
 
+  // ================= ПРЕДЗАГРУЗКА ВСЕХ ФОТОГРАФИЙ =================
+  function collectAllImageUrls() {
+    const urls = new Set([
+      "assets/rzd.png",
+      "assets/train-icon.svg"
+    ]);
+
+    NOMINATIONS.forEach((nom) => {
+      if (Array.isArray(nom.nominees)) {
+        nom.nominees.forEach((m) => {
+          if (m && m.photo && !/\/nom\d+_\d+\.jpg$/.test(m.photo)) {
+            urls.add(m.photo);
+          }
+        });
+      }
+      const gallery = nom.gallery || nom.slides;
+      if (Array.isArray(gallery)) {
+        gallery.forEach((g) => {
+          if (g && g.src) {
+            urls.add(g.src);
+          }
+        });
+      }
+    });
+
+    return Array.from(urls);
+  }
+
+  function startAssetPreload() {
+    if (!assetPreloader) return;
+
+    const urls = collectAllImageUrls();
+    const total = urls.length;
+    if (total === 0) {
+      finishAssetPreload();
+      return;
+    }
+
+    let settled = 0;
+    let finished = false;
+    let skipTimer = null;
+    let safetyTimer = null;
+
+    function updateBar() {
+      const pct = Math.min(100, Math.round((settled / total) * 100));
+      if (preloaderFill) preloaderFill.style.width = `${pct}%`;
+      if (preloaderTrain) preloaderTrain.style.left = `${pct}%`;
+      if (preloaderPercent) preloaderPercent.textContent = `${pct}%`;
+      if (preloaderCount) preloaderCount.textContent = `${settled} / ${total}`;
+    }
+
+    function finishAssetPreload() {
+      if (finished) return;
+      finished = true;
+      if (skipTimer) clearTimeout(skipTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
+      settled = total;
+      updateBar();
+      setTimeout(() => {
+        assetPreloader.classList.add("is-done");
+      }, 220);
+    }
+
+    if (btnSkipPreload) {
+      btnSkipPreload.addEventListener("click", finishAssetPreload);
+      skipTimer = setTimeout(() => {
+        if (!finished) btnSkipPreload.classList.remove("hidden");
+      }, 5000);
+    }
+
+    // Жёсткий таймаут на случай обрыва сети
+    safetyTimer = setTimeout(finishAssetPreload, 25000);
+
+    updateBar();
+
+    urls.forEach((url) => {
+      const img = new Image();
+      img.decoding = "async";
+
+      let done = false;
+      const onDone = () => {
+        if (done) return;
+        done = true;
+        settled++;
+        updateBar();
+        if (settled >= total) {
+          finishAssetPreload();
+        }
+      };
+
+      img.onload = () => {
+        preloadedImagesCache.push(img);
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => {}).finally(onDone);
+        } else {
+          onDone();
+        }
+      };
+      img.onerror = onDone;
+      img.src = url;
+    });
+  }
+
   // ================= ИНИЦИАЛИЗАЦИЯ =================
   function init() {
+    startAssetPreload();
     if (!CONFIG.DEBUG_MODE && resetDevRow) {
       resetDevRow.classList.add("hidden");
     }
@@ -401,7 +514,6 @@ document.addEventListener("DOMContentLoaded", () => {
           src="${nominee.photo}"
           alt="${nominee.name}"
           class="slay-portrait-img"
-          loading="lazy"
           onerror="this.onerror=null; this.src='${avatarFallback}';">
         <div class="nominee-check-badge" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -966,7 +1078,6 @@ document.addEventListener("DOMContentLoaded", () => {
             src="${slide.src}"
             alt="${escapeHtml(slide.alt || slide.title || author)}"
             class="cf-slide-img"
-            loading="lazy"
             draggable="false"
             onerror="this.onerror=null; this.src='${fallback}';">
           <div class="cf-slide-author-tag">${escapeHtml(author)}</div>

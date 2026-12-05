@@ -22,6 +22,33 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
+  <!-- Экран предзагрузки всех фотографий и ассетов -->
+  <div id="asset-preloader" class="preloader-overlay" role="status" aria-live="polite">
+    <div class="preloader-box glass-panel">
+      <div class="preloader-brand">
+        <span class="logo-accent">TPS</span>LAY <span class="year-badge">2026</span>
+      </div>
+      <p class="preloader-subtitle">Загружаем фотографии номинантов...</p>
+
+      <div class="preloader-track-wrap">
+        <div class="rail-ties"></div>
+        <div id="preloader-fill" class="preloader-fill"></div>
+        <div id="preloader-train" class="preloader-train">
+          <img src="assets/train-icon.svg" alt="" class="train-svg">
+        </div>
+      </div>
+
+      <div class="preloader-stats">
+        <span id="preloader-percent" class="preloader-percent">0%</span>
+        <span id="preloader-count" class="preloader-count">0 / 0</span>
+      </div>
+
+      <button id="btn-skip-preload" class="preloader-skip hidden" type="button">
+        Войти без ожидания →
+      </button>
+    </div>
+  </div>
+
   <!-- Живой WebGL-фон Velaris (Simplex-Noise + виньетка + film grain, без сетки) -->
   <div class="cyber-bg">
     <canvas id="velaris-bg-canvas" class="velaris-bg-canvas"></canvas>
@@ -165,7 +192,7 @@
               <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
               <span>Архив лучших кадров группы</span>
             </span>
-            <span id="coverflow-counter" class="coverflow-counter">1 / 12</span>
+            <span id="coverflow-counter" class="coverflow-counter">1 / 8</span>
           </div>
 
           <div id="coverflow-stage" class="coverflow-stage" tabindex="0" aria-label="Галерея фотографий">
