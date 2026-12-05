@@ -126,10 +126,12 @@ function doPost(e) {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let votesSheet = ss.getSheetByName(SHEET_VOTES);
 
-      // Если листа еще нет — создаем и оформляем
+      // Если листа еще нет — создаем; если есть — проверяем, что колонок ровно 18
       if (!votesSheet) {
         votesSheet = ss.insertSheet(SHEET_VOTES);
         setupVotesSheetHeaders(votesSheet);
+      } else {
+        ensureVotesSheetHeaders(votesSheet);
       }
 
       // Проверка на повторное голосование по PIN-коду
@@ -142,7 +144,7 @@ function doPost(e) {
         });
       }
 
-      // Формируем анонимную строку для записи: Дата, PIN, Номинация 1 ... Номинация 15
+      // Формируем анонимную строку для записи: Дата, PIN, Номинация 1 ... Номинация 18
       const now = new Date();
       const formattedDate = Utilities.formatDate(now, "Europe/Moscow", "yyyy-MM-dd HH:mm:ss");
 
@@ -208,6 +210,7 @@ function doGet(e) {
         service: "TPSLAY 2026 API",
         group: "ТПС-108",
         partner: "ОАО «РЖД»",
+        nominationsCount: NOMINATION_HEADERS.length,
         time: new Date().toISOString()
       });
     }
@@ -281,6 +284,20 @@ function checkPinInSheet(sheet, pin) {
 /**
  * Первоначальная настройка и стилизация листа Votes
  */
+function ensureVotesSheetHeaders(sheet) {
+  const expectedHeaders = ["Дата и время", "PIN-код", ...NOMINATION_HEADERS];
+  const currentLastCol = sheet.getLastColumn();
+  if (currentLastCol < expectedHeaders.length) {
+    setupVotesSheetHeaders(sheet);
+    return;
+  }
+  const currentHeaders = sheet.getRange(1, 1, 1, expectedHeaders.length).getValues()[0];
+  const mismatch = expectedHeaders.some((h, idx) => String(currentHeaders[idx] || "").trim() !== h);
+  if (mismatch) {
+    setupVotesSheetHeaders(sheet);
+  }
+}
+
 function setupVotesSheetHeaders(sheet) {
   const headers = ["Дата и время", "PIN-код", ...NOMINATION_HEADERS];
   sheet.getRange(1, 1, 1, headers.length).setValues([headers]);

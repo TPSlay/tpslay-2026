@@ -699,9 +699,9 @@ document.addEventListener("DOMContentLoaded", () => {
   async function submitVotes() {
     if (state.isSubmitting) return;
 
-    // Проверка, что выбраны все 15 номинаций
+    // Проверка, что выбраны все номинации
     if (Object.keys(state.votes).length < NOMINATIONS.length) {
-      alert("Пожалуйста, выберите кандидатов во всех 15 номинациях.");
+      alert(`Пожалуйста, выберите кандидатов во всех ${NOMINATIONS.length} номинациях.`);
       return;
     }
 
